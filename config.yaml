@@ -1,0 +1,64 @@
+# ============================================================================
+# PLA Scaffold Degradation Simulation — Configuration
+# ============================================================================
+# All parameters in one place.  Edit this file to run different scenarios.
+# Units are SI unless noted otherwise.
+# ============================================================================
+
+# ---------- Scaffold geometry ------------------------------------------------
+geometry:
+  thickness_m: 2.0e-3          # Scaffold thickness [m]
+  num_nodes: 50                # Spatial discretisation nodes
+
+# ---------- Time parameters --------------------------------------------------
+time:
+  weeks: 24                    # Total simulation duration [weeks]
+  dt_s: 50.0                  # Time step [s]
+
+# ---------- PLA material properties ------------------------------------------
+material:
+  Dw_0: 1.0e-12               # Initial water diffusion coefficient [m²/s]
+  k_hyd: 1.0e-4               # Hydrolysis rate constant [L/(mol·s)]
+  Mn_0: 100000.0               # Initial number-average molecular weight [g/mol]
+  Mn_min: 72.0                 # Minimum Mn (lactic acid monomer) [g/mol]
+  phi_0: 0.30                  # Initial porosity [-]
+  E_0: 3500.0                  # Initial Young's modulus [MPa]
+  E_failure: 500.0             # Failure threshold for Young's modulus [MPa]
+
+# ---------- Crystallinity ----------------------------------------------------
+crystallinity:
+  chi_0: 0.35                  # Initial crystallinity fraction [-]
+  chi_max: 0.70                # Maximum achievable crystallinity [-]
+  k_cryst: 2.0e-8             # Crystallisation rate constant [1/s]
+
+# ---------- Environment / boundary conditions --------------------------------
+environment:
+  C_water_sat: 55500.0         # Saturation water concentration [mol/m³]
+  pH_0: 7.4                    # Initial physiological pH
+  pH_min: 3.0                  # Minimum attainable pH
+  temperature_K: 310.15        # Body temperature [K] (37°C)
+  T_ref_K: 310.15              # Reference temperature for Arrhenius [K]
+
+# ---------- Arrhenius activation energies ------------------------------------
+arrhenius:
+  Ea_diffusion: 20000.0        # Activation energy for diffusion [J/mol]
+  Ea_hydrolysis: 80000.0       # Activation energy for hydrolysis [J/mol]
+
+# ---------- Oligomer transport -----------------------------------------------
+oligomer:
+  D_olig: 5.0e-13             # Oligomer diffusion coefficient [m²/s]
+  Mn_soluble: 5000.0           # Chains below this Mn are soluble [g/mol]
+  dissolution_rate: 1.0e-5    # Rate of solid → soluble oligomer [1/s]
+
+# ---------- Drug release -----------------------------------------------------
+drug:
+  enabled: true
+  C_drug_0: 100.0              # Initial drug concentration [mg/L]
+  D_drug: 1.0e-13             # Drug diffusion coefficient [m²/s]
+  release_rate: 5.0e-7        # Degradation-triggered release rate [1/s]
+
+# ---------- Visualisation preferences ----------------------------------------
+plotting:
+  snapshot_weeks: [0, 4, 8, 12, 24]
+  save_dpi: 200
+  dark_theme: true
